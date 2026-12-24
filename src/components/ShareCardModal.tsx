@@ -43,16 +43,16 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
 
     // Rich cosmic background gradient
     const bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#0B0D1F');
-    bg.addColorStop(0.5, '#24113F');
-    bg.addColorStop(1, '#11152E');
+    bg.addColorStop(0, '#08090a');
+    bg.addColorStop(0.5, '#101413');
+    bg.addColorStop(1, '#101114');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
     // Subtle radial gold glow
     const glow = ctx.createRadialGradient(W / 2, 340, 20, W / 2, 340, 320);
-    glow.addColorStop(0, 'rgba(216,180,90,0.28)');
-    glow.addColorStop(1, 'rgba(216,180,90,0)');
+    glow.addColorStop(0, 'rgba(52,211,153,0.28)');
+    glow.addColorStop(1, 'rgba(52,211,153,0)');
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, W, H);
 
@@ -65,53 +65,53 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
     for (let i = 0; i < 90; i++) {
       ctx.beginPath();
       ctx.arc(rand() * W, rand() * H, 0.8 + rand() * 1.8, 0, Math.PI * 2);
-      ctx.fillStyle = i % 7 === 0 ? 'rgba(242,217,141,0.75)' : 'rgba(255,255,255,0.45)';
+      ctx.fillStyle = i % 7 === 0 ? 'rgba(110,231,183,0.75)' : 'rgba(255,255,255,0.45)';
       ctx.fill();
     }
 
     // Outer double gold frame
-    ctx.strokeStyle = 'rgba(216,180,90,0.45)';
+    ctx.strokeStyle = 'rgba(52,211,153,0.45)';
     ctx.lineWidth = 3;
     ctx.strokeRect(36, 36, W - 72, H - 72);
-    ctx.strokeStyle = 'rgba(185,161,232,0.22)';
+    ctx.strokeStyle = 'rgba(157,163,174,0.22)';
     ctx.lineWidth = 1;
     ctx.strokeRect(50, 50, W - 100, H - 100);
 
     // Brand Header
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#D8B45A';
+    ctx.fillStyle = '#34d399';
     ctx.font = '600 26px Inter, sans-serif';
     ctx.fillText('✦  ASTROGLOW  ✦', W / 2, 122);
 
-    ctx.fillStyle = 'rgba(185,161,232,0.85)';
+    ctx.fillStyle = 'rgba(157,163,174,0.85)';
     ctx.font = '500 18px Inter, sans-serif';
     ctx.fillText(payload.badge.toUpperCase(), W / 2, 162);
 
     // Center Emblem Circle
     ctx.beginPath();
     ctx.arc(W / 2, 340, 118, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(24,14,48,0.82)';
+    ctx.fillStyle = 'rgba(16,17,20,0.82)';
     ctx.fill();
-    ctx.strokeStyle = '#D8B45A';
+    ctx.strokeStyle = '#34d399';
     ctx.lineWidth = 3;
     ctx.stroke();
 
     ctx.beginPath();
     ctx.arc(W / 2, 340, 134, 0, Math.PI * 2);
     ctx.setLineDash([6, 8]);
-    ctx.strokeStyle = 'rgba(185,161,232,0.45)';
+    ctx.strokeStyle = 'rgba(157,163,174,0.45)';
     ctx.lineWidth = 1.5;
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.fillStyle = '#F2D98D';
+    ctx.fillStyle = '#6ee7b7';
     ctx.font = '700 104px Georgia, serif';
     ctx.textBaseline = 'middle';
     ctx.fillText(payload.symbol, W / 2, 346);
     ctx.textBaseline = 'alphabetic';
 
     // Title & Subtitle
-    ctx.fillStyle = '#F8F4FF';
+    ctx.fillStyle = '#f7f8f8';
     ctx.font = '700 44px Georgia, serif';
     ctx.fillText(payload.title.slice(0, 28), W / 2, 540);
 
@@ -120,27 +120,27 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
     ctx.fillText(payload.subtitle.slice(0, 48), W / 2, 586);
 
     // Highlight Stat Pill
-    ctx.fillStyle = 'rgba(216,180,90,0.16)';
-    ctx.strokeStyle = 'rgba(216,180,90,0.5)';
+    ctx.fillStyle = 'rgba(52,211,153,0.16)';
+    ctx.strokeStyle = 'rgba(52,211,153,0.5)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.roundRect(140, 626, W - 280, 96, 22);
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = 'rgba(242,217,141,0.85)';
+    ctx.fillStyle = 'rgba(110,231,183,0.85)';
     ctx.font = '600 16px Inter, sans-serif';
     ctx.fillText(payload.primaryStatLabel.toUpperCase(), W / 2, 660);
 
-    ctx.fillStyle = '#F8E7B2';
+    ctx.fillStyle = '#a7f3d0';
     ctx.font = '700 38px Georgia, serif';
     ctx.fillText(payload.primaryStatValue, W / 2, 704);
 
     // Key Details List
     let y = 786;
     for (const row of payload.rows.slice(0, 5)) {
-      ctx.fillStyle = 'rgba(17,21,46,0.72)';
-      ctx.strokeStyle = 'rgba(185,161,232,0.18)';
+      ctx.fillStyle = 'rgba(16,17,20,0.72)';
+      ctx.strokeStyle = 'rgba(157,163,174,0.18)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.roundRect(84, y - 34, W - 168, 62, 14);
@@ -148,12 +148,12 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
       ctx.stroke();
 
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#B9A1E8';
+      ctx.fillStyle = '#34d399';
       ctx.font = '500 20px Inter, sans-serif';
       ctx.fillText(row.label, 110, y + 4);
 
       ctx.textAlign = 'right';
-      ctx.fillStyle = '#F8F4FF';
+      ctx.fillStyle = '#f7f8f8';
       ctx.font = '600 21px Inter, sans-serif';
       ctx.fillText(row.value.slice(0, 26), W - 110, y + 4);
       y += 78;
@@ -161,11 +161,11 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
 
     // Footer
     ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(216,180,90,0.8)';
+    ctx.fillStyle = 'rgba(52,211,153,0.8)';
     ctx.font = '500 18px Inter, sans-serif';
     ctx.fillText('astroglow.app  ·  Lahiri Sidereal Ephemeris', W / 2, 1168);
 
-    ctx.fillStyle = 'rgba(185,161,232,0.65)';
+    ctx.fillStyle = 'rgba(157,163,174,0.65)';
     ctx.font = '400 14px Inter, sans-serif';
     ctx.fillText(payload.footerNote.slice(0, 68), W / 2, 1204);
   }, [payload]);
@@ -195,18 +195,18 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 rounded-full p-1.5 text-[#b9a1e8] hover:bg-white/10 transition cursor-pointer"
+          className="absolute right-4 top-4 rounded-full p-1.5 text-[#9da3ae] hover:bg-white/10 transition cursor-pointer"
           aria-label="Close"
         >
           <X className="h-4 w-4" />
         </button>
 
-        <div className="flex items-center gap-2 text-lg font-display font-bold text-[#f5f1fa]">
-          <Share2 className="h-5 w-5 text-[#D8B45A]" />
+        <div className="flex items-center gap-2 text-lg font-display font-bold text-[#f7f8f8]">
+          <Share2 className="h-5 w-5 text-[#34d399]" />
           <span>{t(language, 'பகிரக்கூடிய அட்டை (9:16)', 'Shareable Cosmic Story Card')}</span>
         </div>
 
-        <div className="mx-auto w-[230px] sm:w-[250px] overflow-hidden rounded-2xl border border-[#D8B45A]/35 shadow-2xl">
+        <div className="mx-auto w-[230px] sm:w-[250px] overflow-hidden rounded-2xl border border-[#34d399]/35 shadow-2xl">
           <canvas ref={canvasRef} className="w-full h-auto block" />
         </div>
 
@@ -222,14 +222,14 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#b9a1e8]/30 bg-white/5 hover:bg-white/10 py-2.5 text-xs font-medium text-[#f5f1fa] transition cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#9da3ae]/30 bg-white/5 hover:bg-white/10 py-2.5 text-xs font-medium text-[#f7f8f8] transition cursor-pointer"
           >
-            {copied ? <Check className="h-3.5 w-3.5 text-emerald-300" /> : <Copy className="h-3.5 w-3.5 text-[#D8B45A]" />}
+            {copied ? <Check className="h-3.5 w-3.5 text-emerald-300" /> : <Copy className="h-3.5 w-3.5 text-[#34d399]" />}
             {copied ? t(language, 'நகலெடுக்கப்பட்டது!', 'Copied!') : t(language, 'உரை நகலெடு', 'Copy Text')}
           </button>
         </div>
 
-        <p className="text-[11px] text-center text-[#b9a1e8]/75">
+        <p className="text-[11px] text-center text-[#9da3ae]/75">
           {t(language, 'Instagram Stories / WhatsApp Status-க்கு ஏற்ற 9:16 அளவு', 'Ready for WhatsApp Status & Instagram Stories (720×1280)')}
         </p>
       </div>

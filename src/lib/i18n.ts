@@ -22,10 +22,10 @@ export const NAV_ITEMS: Array<{
 
 export const DIGNITY_LABELS: Record<string, { ta: string; en: string; tone: string }> = {
   exalted: { ta: 'உச்சம்', en: 'Exalted', tone: 'text-emerald-300 bg-emerald-500/15 border-emerald-400/30' },
-  moolatrikona: { ta: 'மூலத்திரிகோணம்', en: 'Moolatrikona', tone: 'text-[#f2d98d] bg-[#D8B45A]/15 border-[#D8B45A]/35' },
+  moolatrikona: { ta: 'மூலத்திரிகோணம்', en: 'Moolatrikona', tone: 'text-[#6ee7b7] bg-[#34d399]/15 border-[#34d399]/35' },
   own: { ta: 'ஆட்சி', en: 'Own Sign', tone: 'text-amber-200 bg-amber-500/15 border-amber-400/30' },
   friendly: { ta: 'நட்பு', en: 'Friendly', tone: 'text-sky-200 bg-sky-500/15 border-sky-400/25' },
-  neutral: { ta: 'சமம்', en: 'Neutral', tone: 'text-[#dcd0f6] bg-white/5 border-white/15' },
+  neutral: { ta: 'சமம்', en: 'Neutral', tone: 'text-[#c8ccd4] bg-white/5 border-white/15' },
   enemy: { ta: 'பகை', en: 'Enemy', tone: 'text-orange-200 bg-orange-500/15 border-orange-400/25' },
   debilitated: { ta: 'நீசம்', en: 'Debilitated', tone: 'text-rose-200 bg-rose-500/15 border-rose-400/30' },
 };

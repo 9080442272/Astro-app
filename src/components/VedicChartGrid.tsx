@@ -68,7 +68,7 @@ export const VedicChartGrid: React.FC<VedicChartGridProps> = ({
   return (
     <div className="space-y-3">
       {style === 'south' ? (
-        <div className="relative mx-auto w-full max-w-[460px] aspect-square rounded-2xl border border-[#D8B45A]/35 bg-[#120d26]/90 p-1.5 shadow-[inset_0_0_40px_rgba(216,180,90,0.06)]">
+        <div className="relative mx-auto w-full max-w-[460px] aspect-square rounded-2xl border border-[#34d399]/35 bg-[#101114]/90 p-1.5 shadow-[inset_0_0_40px_rgba(52,211,153,0.06)]">
           <div className="grid h-full w-full grid-cols-4 grid-rows-4 gap-1">
             {SOUTH_CELLS.map(({ rasi, row, col }) => {
               const occupants = getPlanetsInSign(rasi);
@@ -85,30 +85,30 @@ export const VedicChartGrid: React.FC<VedicChartGridProps> = ({
                   style={{ gridColumnStart: col + 1, gridRowStart: row + 1 }}
                   className={`relative flex flex-col justify-between rounded-lg p-1.5 text-left transition cursor-pointer border ${
                     isSelected
-                      ? 'bg-[#D8B45A]/22 border-[#D8B45A] shadow-[0_0_16px_rgba(216,180,90,0.3)]'
+                      ? 'bg-[#34d399]/22 border-[#34d399] shadow-[0_0_16px_rgba(52,211,153,0.3)]'
                       : isLagna
-                      ? 'bg-[#2a1848]/95 border-[#D8B45A]/55 hover:border-[#D8B45A]'
-                      : 'bg-[#1a1335]/80 border-[#b9a1e8]/18 hover:border-[#b9a1e8]/45'
+                      ? 'bg-[#111c18]/95 border-[#34d399]/55 hover:border-[#34d399]'
+                      : 'bg-[#14161b]/80 border-[#9da3ae]/18 hover:border-[#9da3ae]/45'
                   }`}
                 >
                   {/* Lagna diagonal corner mark */}
                   {isLagna && (
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute top-0 right-0 h-5 w-5 border-t-2 border-r-2 border-[#D8B45A] rounded-tr-lg"
+                      className="pointer-events-none absolute top-0 right-0 h-5 w-5 border-t-2 border-r-2 border-[#34d399] rounded-tr-lg"
                     />
                   )}
 
                   <div className="flex items-start justify-between gap-0.5 leading-none">
-                    <span className="text-[9px] font-medium text-[#b9a1e8]/80 truncate">
+                    <span className="text-[9px] font-medium text-[#9da3ae]/80 truncate">
                       {language === 'ta' ? RASIS[rasi].ta.slice(0, 4) : RASIS[rasi].en.slice(0, 3)}
                     </span>
-                    <span className="text-[9px] font-mono text-[#D8B45A]/70">{houseNo}</span>
+                    <span className="text-[9px] font-mono text-[#34d399]/70">{houseNo}</span>
                   </div>
 
                   <div className="flex flex-wrap gap-1 items-center content-center my-auto py-0.5">
                     {isLagna && (
-                      <span className="inline-flex items-center rounded px-1 py-0.5 text-[10px] font-bold bg-[#D8B45A]/25 text-[#f2d98d] border border-[#D8B45A]/45">
+                      <span className="inline-flex items-center rounded px-1 py-0.5 text-[10px] font-bold bg-[#34d399]/25 text-[#6ee7b7] border border-[#34d399]/45">
                         {language === 'ta' ? 'லக்' : 'Asc'}
                       </span>
                     )}
@@ -123,11 +123,11 @@ export const VedicChartGrid: React.FC<VedicChartGridProps> = ({
                       </span>
                     ))}
                     {!isLagna && occupants.length === 0 && (
-                      <span className="text-[10px] text-[#b9a1e8]/25">—</span>
+                      <span className="text-[10px] text-[#9da3ae]/25">—</span>
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between text-[8px] leading-none text-[#b9a1e8]/60">
+                  <div className="flex items-center justify-between text-[8px] leading-none text-[#9da3ae]/60">
                     <span>{RASIS[rasi].symbol}</span>
                     {isMoon && <span className="text-[#dce4f7] font-semibold">{language === 'ta' ? 'ராசி' : 'Rasi'}</span>}
                   </div>
@@ -136,24 +136,24 @@ export const VedicChartGrid: React.FC<VedicChartGridProps> = ({
             })}
 
             {/* Center 2x2 Mandala Box */}
-            <div className="col-start-2 col-end-4 row-start-2 row-end-4 flex flex-col items-center justify-center rounded-xl border border-[#D8B45A]/25 bg-[radial-gradient(circle_at_center,rgba(53,27,92,0.75)_0%,rgba(16,13,34,0.92)_100%)] p-3 text-center">
-              <div className="text-[11px] uppercase tracking-[0.2em] text-[#D8B45A]/90 font-semibold">
+            <div className="col-start-2 col-end-4 row-start-2 row-end-4 flex flex-col items-center justify-center rounded-xl border border-[#34d399]/25 bg-[radial-gradient(circle_at_center,rgba(20,30,27,0.75)_0%,rgba(12,13,16,0.92)_100%)] p-3 text-center">
+              <div className="text-[11px] uppercase tracking-[0.2em] text-[#34d399]/90 font-semibold">
                 {division}
               </div>
-              <div className="mt-1 font-display text-lg font-semibold text-[#f5f1fa] leading-tight">
+              <div className="mt-1 font-display text-lg font-semibold text-[#f7f8f8] leading-tight">
                 {chartLabel}
               </div>
               {!compact && (
                 <>
-                  <div className="mt-1.5 text-[11px] text-[#b9a1e8]/85 truncate max-w-full">
+                  <div className="mt-1.5 text-[11px] text-[#9da3ae]/85 truncate max-w-full">
                     {chart.details.fullName}
                   </div>
                   <div className="mt-2 flex flex-wrap justify-center gap-1.5 text-[10px]">
-                    <span className="rounded-full bg-[#D8B45A]/15 border border-[#D8B45A]/30 px-2 py-0.5 text-[#f2d98d]">
+                    <span className="rounded-full bg-[#34d399]/15 border border-[#34d399]/30 px-2 py-0.5 text-[#6ee7b7]">
                       {t(language, 'லக்னம்', 'Lagna')}: {language === 'ta' ? RASIS[lagnaSign].ta : RASIS[lagnaSign].en}
                     </span>
                   </div>
-                  <div className="mt-1 text-[10px] text-[#b9a1e8]/70">
+                  <div className="mt-1 text-[10px] text-[#9da3ae]/70">
                     {t(language, 'ராசி', 'Moon')}: {language === 'ta' ? RASIS[chart.rasiIndex].ta : RASIS[chart.rasiIndex].en}
                   </div>
                 </>
@@ -163,7 +163,7 @@ export const VedicChartGrid: React.FC<VedicChartGridProps> = ({
         </div>
       ) : (
         /* North Indian Diamond Chart */
-        <div className="relative mx-auto w-full max-w-[460px] aspect-square rounded-2xl border border-[#D8B45A]/35 bg-[#120d26]/90 p-2 shadow-[inset_0_0_40px_rgba(216,180,90,0.06)]">
+        <div className="relative mx-auto w-full max-w-[460px] aspect-square rounded-2xl border border-[#34d399]/35 bg-[#101114]/90 p-2 shadow-[inset_0_0_40px_rgba(52,211,153,0.06)]">
           <svg viewBox="0 0 400 400" className="h-full w-full">
             {NORTH_HOUSE_POLYS.map(({ house, points, cx, cy, rasiX, rasiY }) => {
               const rasiIdx = (lagnaSign + house - 1) % 12;
@@ -181,12 +181,12 @@ export const VedicChartGrid: React.FC<VedicChartGridProps> = ({
                     points={points}
                     fill={
                       isSelected
-                        ? 'rgba(216,180,90,0.24)'
+                        ? 'rgba(52,211,153,0.24)'
                         : isLagna
-                        ? 'rgba(53,27,92,0.72)'
-                        : 'rgba(24,18,49,0.78)'
+                        ? 'rgba(20,30,27,0.72)'
+                        : 'rgba(16,17,20,0.78)'
                     }
-                    stroke={isSelected ? '#f2d98d' : 'rgba(216,180,90,0.48)'}
+                    stroke={isSelected ? '#6ee7b7' : 'rgba(52,211,153,0.48)'}
                     strokeWidth={isSelected ? 2 : 1.25}
                   />
                   {/* Rasi Number (1..12) */}
@@ -195,7 +195,7 @@ export const VedicChartGrid: React.FC<VedicChartGridProps> = ({
                     y={rasiY}
                     textAnchor="middle"
                     dominantBaseline="middle"
-                    fill="rgba(216,180,90,0.82)"
+                    fill="rgba(52,211,153,0.82)"
                     fontSize="11"
                     fontWeight="600"
                     fontFamily="Inter, sans-serif"
@@ -214,7 +214,7 @@ export const VedicChartGrid: React.FC<VedicChartGridProps> = ({
                     fontFamily="Inter, Noto Sans Tamil, sans-serif"
                   >
                     {isLagna && (
-                      <tspan x={cx} dy={occupants.length > 0 ? -10 : 0} fill="#f2d98d" fontSize="11">
+                      <tspan x={cx} dy={occupants.length > 0 ? -10 : 0} fill="#6ee7b7" fontSize="11">
                         {language === 'ta' ? 'லக்' : 'Asc'}
                       </tspan>
                     )}
@@ -237,7 +237,7 @@ export const VedicChartGrid: React.FC<VedicChartGridProps> = ({
               );
             })}
           </svg>
-          <div className="pointer-events-none absolute top-2 left-3 text-[10px] uppercase tracking-widest text-[#D8B45A]/80 font-semibold">
+          <div className="pointer-events-none absolute top-2 left-3 text-[10px] uppercase tracking-widest text-[#34d399]/80 font-semibold">
             {division} · {chartLabel}
           </div>
         </div>
@@ -250,15 +250,15 @@ export const VedicChartGrid: React.FC<VedicChartGridProps> = ({
             <div className="flex items-center gap-2">
               <span className="text-lg">{RASIS[selectedRasi].symbol}</span>
               <div>
-                <div className="text-sm font-semibold text-[#f2d98d]">
+                <div className="text-sm font-semibold text-[#6ee7b7]">
                   {t(language, `${selectedHouseNum}-ஆம் வீடு · ${RASIS[selectedRasi].ta}`, `House ${selectedHouseNum} · ${RASIS[selectedRasi].en}`)}
                 </div>
-                <div className="text-xs text-[#b9a1e8]/80">
+                <div className="text-xs text-[#9da3ae]/80">
                   {t(language, HOUSE_SIGNIFICATIONS[selectedHouseNum - 1].ta, HOUSE_SIGNIFICATIONS[selectedHouseNum - 1].en)}
                 </div>
               </div>
             </div>
-            <span className="text-[11px] rounded-full bg-white/5 border border-white/10 px-2.5 py-1 text-[#dcd0f6]">
+            <span className="text-[11px] rounded-full bg-white/5 border border-white/10 px-2.5 py-1 text-[#c8ccd4]">
               {t(language, 'அதிபதி', 'Lord')}: {language === 'ta' ? PLANETS[RASIS[selectedRasi].lord].ta : RASIS[selectedRasi].lord}
             </span>
           </div>
@@ -268,26 +268,26 @@ export const VedicChartGrid: React.FC<VedicChartGridProps> = ({
               {selectedPlanets.map((p) => (
                 <div
                   key={p.id}
-                  className="flex items-center justify-between rounded-lg bg-[#0d1024]/70 border border-white/10 px-3 py-2 text-xs"
+                  className="flex items-center justify-between rounded-lg bg-[#0c0d10]/70 border border-white/10 px-3 py-2 text-xs"
                 >
                   <div>
                     <span className="font-semibold" style={{ color: PLANETS[p.id].color }}>
                       {PLANETS[p.id].symbol} {language === 'ta' ? PLANETS[p.id].ta : PLANETS[p.id].en}
                       {p.isRetrograde && p.id !== 'Rahu' && p.id !== 'Ketu' ? ' (R)' : ''}
                     </span>
-                    <div className="text-[10px] text-[#b9a1e8]/75">
+                    <div className="text-[10px] text-[#9da3ae]/75">
                       {language === 'ta' ? NAKSHATRAS[p.nakshatraIndex].ta : NAKSHATRAS[p.nakshatraIndex].en} · P{p.pada}
                     </div>
                   </div>
-                  <div className="text-right font-mono text-[11px] text-[#f5f1fa]">
+                  <div className="text-right font-mono text-[11px] text-[#f7f8f8]">
                     {formatDegShort(p.degreeInSign)}
-                    <div className="text-[10px] text-[#D8B45A]/80">{p.strengthScore}/100</div>
+                    <div className="text-[10px] text-[#34d399]/80">{p.strengthScore}/100</div>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="mt-2.5 text-xs text-[#b9a1e8]/70">
+            <div className="mt-2.5 text-xs text-[#9da3ae]/70">
               {t(
                 language,
                 'இந்த ராசியில் கிரகங்கள் இல்லை. இதன் அதிபதியின் நிலையைப் பார்க்கவும்.',

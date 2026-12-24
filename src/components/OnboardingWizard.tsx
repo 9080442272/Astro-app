@@ -76,14 +76,14 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
       <div className="glass-panel-gold w-full max-w-xl rounded-3xl p-6 sm:p-8 animate-fade-in-up">
         <div className="flex items-center justify-between gap-3 mb-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#D8B45A] to-[#8f6620] text-[#170c2b] shadow-lg">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#34d399] to-[#10b981] text-[#03140e] shadow-lg">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#f5f1fa]">
+              <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#f7f8f8]">
                 {t(language, 'பிறப்பு விவரங்கள்', 'Your Birth Details')}
               </h1>
-              <p className="text-xs text-[#c4b4e0]">
+              <p className="text-xs text-[#9da3ae]">
                 {t(
                   language,
                   'துல்லியமான லக்னம், ராசி & நட்சத்திரத்தை கணிக்க உதவும்',
@@ -96,55 +96,55 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-[#dcd0f6] mb-1.5">
+            <label className="block text-xs font-medium text-[#c8ccd4] mb-1.5">
               {t(language, 'முழுப் பெயர் *', 'Full Name *')}
             </label>
             <div className="relative">
-              <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#D8B45A]/80" />
+              <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#34d399]/80" />
               <input
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder={t(language, 'உங்கள் பெயர்', 'Enter your full name')}
-                className="w-full rounded-xl bg-[#0e1026]/80 border border-[#b9a1e8]/20 pl-10 pr-4 py-2.5 text-sm text-[#f5f1fa] focus:outline-none focus:border-[#D8B45A]/70 focus:ring-2 focus:ring-[#D8B45A]/20"
+                className="w-full rounded-xl bg-[#0c0d10]/80 border border-[#9da3ae]/20 pl-10 pr-4 py-2.5 text-sm text-[#f7f8f8] focus:outline-none focus:border-[#34d399]/70 focus:ring-2 focus:ring-[#34d399]/20"
               />
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium text-[#dcd0f6] mb-1.5">
+              <label className="block text-xs font-medium text-[#c8ccd4] mb-1.5">
                 {t(language, 'பிறந்த தேதி *', 'Date of Birth *')}
               </label>
               <div className="relative">
-                <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#D8B45A]/80 pointer-events-none" />
+                <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#34d399]/80 pointer-events-none" />
                 <input
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full rounded-xl bg-[#0e1026]/80 border border-[#b9a1e8]/20 pl-10 pr-3.5 py-2.5 text-sm text-[#f5f1fa] focus:outline-none focus:border-[#D8B45A]/70"
+                  className="w-full rounded-xl bg-[#0c0d10]/80 border border-[#9da3ae]/20 pl-10 pr-3.5 py-2.5 text-sm text-[#f7f8f8] focus:outline-none focus:border-[#34d399]/70"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#dcd0f6] mb-1.5">
+              <label className="block text-xs font-medium text-[#c8ccd4] mb-1.5">
                 {t(language, 'பிறந்த நேரம் (24 மணி) *', 'Exact Time of Birth *')}
               </label>
               <div className="relative">
-                <Clock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#D8B45A]/80 pointer-events-none" />
+                <Clock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#34d399]/80 pointer-events-none" />
                 <input
                   type="time"
                   value={time}
                   onChange={(e) => setTime(e.target.value)}
-                  className="w-full rounded-xl bg-[#0e1026]/80 border border-[#b9a1e8]/20 pl-10 pr-3.5 py-2.5 text-sm text-[#f5f1fa] focus:outline-none focus:border-[#D8B45A]/70"
+                  className="w-full rounded-xl bg-[#0c0d10]/80 border border-[#9da3ae]/20 pl-10 pr-3.5 py-2.5 text-sm text-[#f7f8f8] focus:outline-none focus:border-[#34d399]/70"
                 />
               </div>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#dcd0f6] mb-1.5">
+            <label className="block text-xs font-medium text-[#c8ccd4] mb-1.5">
               {t(language, 'பிறந்த இடம் (நகரம் & நாடு) *', 'Birthplace (City & Country) *')}
             </label>
             <CityAutocomplete
@@ -157,7 +157,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#dcd0f6] mb-1.5">
+            <label className="block text-xs font-medium text-[#c8ccd4] mb-1.5">
               {t(language, 'பாலினம் (விருப்பத்திற்குரியது)', 'Gender (Optional)')}
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -172,8 +172,8 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                   onClick={() => setGender(gender === g.v ? '' : g.v)}
                   className={`rounded-xl py-2 text-xs font-medium border transition cursor-pointer ${
                     gender === g.v
-                      ? 'bg-[#D8B45A]/20 border-[#D8B45A] text-[#f2d98d]'
-                      : 'bg-[#0e1026]/60 border-white/12 text-[#c6b7e2] hover:border-[#b9a1e8]/40'
+                      ? 'bg-[#34d399]/20 border-[#34d399] text-[#6ee7b7]'
+                      : 'bg-[#0c0d10]/60 border-white/12 text-[#9da3ae] hover:border-[#9da3ae]/40'
                   }`}
                 >
                   {language === 'ta' ? g.ta : g.en}
@@ -199,7 +199,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
             <button
               type="button"
               onClick={onUseDemo}
-              className="rounded-xl border border-[#b9a1e8]/30 bg-white/5 px-4 py-3 text-xs font-medium text-[#dcd0f6] hover:border-[#D8B45A]/50 transition cursor-pointer"
+              className="rounded-xl border border-[#9da3ae]/30 bg-white/5 px-4 py-3 text-xs font-medium text-[#c8ccd4] hover:border-[#34d399]/50 transition cursor-pointer"
             >
               {t(language, 'டெமோ விவரம்', 'Use Demo')}
             </button>

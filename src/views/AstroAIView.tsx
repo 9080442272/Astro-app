@@ -59,14 +59,14 @@ function renderFormattedText(content: string) {
     const rendered = parts.map((part, idx) => {
       if (part.startsWith('**') && part.endsWith('**')) {
         return (
-          <strong key={idx} className="font-semibold text-[#f8e7b2]">
+          <strong key={idx} className="font-semibold text-[#a7f3d0]">
             {part.slice(2, -2)}
           </strong>
         );
       }
       if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
         return (
-          <em key={idx} className="italic text-[#b9a1e8]/85 text-[11px]">
+          <em key={idx} className="italic text-[#9da3ae]/85 text-[11px]">
             {part.slice(1, -1)}
           </em>
         );
@@ -228,11 +228,11 @@ export const AstroAIView: React.FC<AstroAIViewProps> = ({
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#f5f1fa] flex items-center gap-2.5">
-            <Sparkles className="h-7 w-7 text-[#D8B45A]" />
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#f7f8f8] flex items-center gap-2.5">
+            <Sparkles className="h-7 w-7 text-[#34d399]" />
             <span>Astro AI</span>
           </h1>
-          <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[#b9a1e8]/85">
+          <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[#9da3ae]/85">
             <span className="rounded-full bg-white/5 border border-white/10 px-2.5 py-0.5">
               {language === 'ta' ? RASIS[chart.rasiIndex].ta : RASIS[chart.rasiIndex].en} · {language === 'ta' ? NAKSHATRAS[chart.nakshatraIndex].ta : NAKSHATRAS[chart.nakshatraIndex].en}
             </span>
@@ -242,7 +242,7 @@ export const AstroAIView: React.FC<AstroAIViewProps> = ({
             <span className={`rounded-full px-2.5 py-0.5 border font-medium ${
               hasLiveEndpoint
                 ? 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300'
-                : 'bg-[#D8B45A]/15 border-[#D8B45A]/30 text-[#f2d98d]'
+                : 'bg-[#34d399]/15 border-[#34d399]/30 text-[#6ee7b7]'
             }`}>
               {hasLiveEndpoint
                 ? t(language, 'நேரடி AI இணைப்பு', 'Live AI Connected')
@@ -255,7 +255,7 @@ export const AstroAIView: React.FC<AstroAIViewProps> = ({
           <button
             type="button"
             onClick={() => onUpdateMessages([])}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs text-[#cfc2ea] hover:text-rose-200 hover:border-rose-400/35 transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs text-[#9da3ae] hover:text-rose-200 hover:border-rose-400/35 transition cursor-pointer"
           >
             <Trash2 className="h-3.5 w-3.5" />
             {t(language, 'உரையாடலை அழி', 'Clear Chat')}
@@ -267,14 +267,14 @@ export const AstroAIView: React.FC<AstroAIViewProps> = ({
       <div className="glass-panel flex-1 overflow-y-auto rounded-3xl p-4 sm:p-6 space-y-4">
         {messages.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center max-w-xl mx-auto space-y-5 py-6">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#D8B45A] to-[#8f6620] text-[#170c2b] shadow-xl shadow-[#D8B45A]/25">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#34d399] to-[#10b981] text-[#03140e] shadow-xl shadow-[#34d399]/25">
               <Sparkles className="h-8 w-8" />
             </div>
             <div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#f5f1fa]">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#f7f8f8]">
                 {t(language, 'வணக்கம்! நான் உங்கள் Astro AI வழிகாட்டி', 'Vanakkam! I am Astro AI')}
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-[#cfc2ea] leading-relaxed">
+              <p className="mt-2 text-xs sm:text-sm text-[#9da3ae] leading-relaxed">
                 {t(
                   language,
                   'உங்கள் கணக்கிடப்பட்ட லக்னம், ராசி, நட்சத்திரம், நவாம்சம் மற்றும் நடப்பு தசா–புத்தியின் அடிப்படையில் குரல் அல்லது எழுத்து மூலம் கேள்வி கேளுங்கள்.',
@@ -288,7 +288,7 @@ export const AstroAIView: React.FC<AstroAIViewProps> = ({
                   key={s}
                   type="button"
                   onClick={() => handleSend(s)}
-                  className="rounded-full border border-[#D8B45A]/30 bg-[#D8B45A]/10 hover:bg-[#D8B45A]/20 px-3.5 py-2 text-xs text-[#f2d98d] transition cursor-pointer"
+                  className="rounded-full border border-[#34d399]/30 bg-[#34d399]/10 hover:bg-[#34d399]/20 px-3.5 py-2 text-xs text-[#6ee7b7] transition cursor-pointer"
                 >
                   {s}
                 </button>
@@ -303,7 +303,7 @@ export const AstroAIView: React.FC<AstroAIViewProps> = ({
                 className={`flex gap-3 ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 {m.role === 'assistant' && (
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#D8B45A]/20 border border-[#D8B45A]/35 text-[#f2d98d]">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#34d399]/20 border border-[#34d399]/35 text-[#6ee7b7]">
                     <Bot className="h-4 w-4" />
                   </div>
                 )}
@@ -311,8 +311,8 @@ export const AstroAIView: React.FC<AstroAIViewProps> = ({
                   <div
                     className={`rounded-2xl px-4 py-3 text-xs sm:text-sm space-y-1 ${
                       m.role === 'user'
-                        ? 'bg-[#D8B45A]/20 border border-[#D8B45A]/35 text-[#fdf9ee]'
-                        : 'bg-[#12102c]/85 border border-[#b9a1e8]/18 text-[#e5dbf7]'
+                        ? 'bg-[#34d399]/20 border border-[#34d399]/35 text-[#ecfdf5]'
+                        : 'bg-[#101114]/85 border border-[#9da3ae]/18 text-[#e5e7eb]'
                     }`}
                   >
                     {renderFormattedText(m.content)}
@@ -324,10 +324,10 @@ export const AstroAIView: React.FC<AstroAIViewProps> = ({
                       <button
                         type="button"
                         onClick={() => toggleSpeak(m)}
-                        className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] text-[#b9a1e8]/80 hover:text-[#f2d98d] hover:bg-white/5 transition cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] text-[#9da3ae]/80 hover:text-[#6ee7b7] hover:bg-white/5 transition cursor-pointer"
                         title={t(language, 'குரலாகக் கேட்க', 'Read aloud')}
                       >
-                        {speakingId === m.id ? <VolumeX className="h-3 w-3 text-[#D8B45A]" /> : <Volume2 className="h-3 w-3" />}
+                        {speakingId === m.id ? <VolumeX className="h-3 w-3 text-[#34d399]" /> : <Volume2 className="h-3 w-3" />}
                         <span>{speakingId === m.id ? t(language, 'நிறுத்து', 'Stop') : t(language, 'கேட்க', 'Listen')}</span>
                       </button>
 
@@ -340,7 +340,7 @@ export const AstroAIView: React.FC<AstroAIViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setReportingMsgId(reportingMsgId === m.id ? null : m.id)}
-                          className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] text-[#b9a1e8]/70 hover:text-rose-200 hover:bg-rose-500/10 transition cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] text-[#9da3ae]/70 hover:text-rose-200 hover:bg-rose-500/10 transition cursor-pointer"
                           title={t(language, 'தவறான பதிலை புகாரளிக்க', 'Report inaccurate or harmful response')}
                         >
                           <Flag className="h-2.5 w-2.5" />
@@ -352,7 +352,7 @@ export const AstroAIView: React.FC<AstroAIViewProps> = ({
 
                   {/* Inline Report Reason Picker */}
                   {reportingMsgId === m.id && (
-                    <div className="rounded-xl bg-[#181232] border border-rose-400/30 p-2.5 flex flex-wrap gap-1.5 animate-fade-in-up">
+                    <div className="rounded-xl bg-[#14161b] border border-rose-400/30 p-2.5 flex flex-wrap gap-1.5 animate-fade-in-up">
                       <span className="w-full text-[10px] text-rose-200/90 mb-0.5">
                         {t(language, 'புகார் காரணத்தைத் தேர்ந்தெடுக்கவும்:', 'Why are you reporting this AI response?')}
                       </span>
@@ -361,7 +361,7 @@ export const AstroAIView: React.FC<AstroAIViewProps> = ({
                           key={r.id}
                           type="button"
                           onClick={() => handleFlagMessage(m.id, r.id)}
-                          className="rounded-full border border-white/15 bg-white/5 hover:bg-rose-500/20 hover:border-rose-400/40 px-2.5 py-1 text-[10px] text-[#f5f1fa] cursor-pointer"
+                          className="rounded-full border border-white/15 bg-white/5 hover:bg-rose-500/20 hover:border-rose-400/40 px-2.5 py-1 text-[10px] text-[#f7f8f8] cursor-pointer"
                         >
                           {language === 'ta' ? r.ta : r.en}
                         </button>
@@ -370,7 +370,7 @@ export const AstroAIView: React.FC<AstroAIViewProps> = ({
                   )}
                 </div>
                 {m.role === 'user' && (
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#b9a1e8]/20 border border-[#b9a1e8]/30 text-[#e5dbf7]">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#9da3ae]/20 border border-[#9da3ae]/30 text-[#e5e7eb]">
                     <User className="h-4 w-4" />
                   </div>
                 )}
@@ -378,10 +378,10 @@ export const AstroAIView: React.FC<AstroAIViewProps> = ({
             ))}
             {loading && (
               <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#D8B45A]/20 text-[#f2d98d]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#34d399]/20 text-[#6ee7b7]">
                   <Loader2 className="h-4 w-4 animate-spin" />
                 </div>
-                <span className="text-xs text-[#b9a1e8]">
+                <span className="text-xs text-[#9da3ae]">
                   {t(language, 'உங்கள் ஜாதகத்தை ஆய்வு செய்கிறேன்...', 'Analyzing your calculated birth chart...')}
                 </span>
               </div>
@@ -405,7 +405,7 @@ export const AstroAIView: React.FC<AstroAIViewProps> = ({
           className={`rounded-xl p-2.5 border transition cursor-pointer shrink-0 ${
             listening
               ? 'bg-rose-500/20 border-rose-400/50 text-rose-200 animate-pulse'
-              : 'bg-white/5 border-white/12 text-[#D8B45A] hover:border-[#D8B45A]/45'
+              : 'bg-white/5 border-white/12 text-[#34d399] hover:border-[#34d399]/45'
           }`}
           title={t(language, 'குரல் மூலம் கேட்க', 'Ask with voice')}
           aria-label="Voice input"
@@ -421,7 +421,7 @@ export const AstroAIView: React.FC<AstroAIViewProps> = ({
             'தமிழ் அல்லது ஆங்கிலத்தில் உங்கள் கேள்வியை எழுதுங்கள்...',
             'Ask by voice or text about your chart, Dasha, career, or marriage...'
           )}
-          className="flex-1 bg-transparent px-2 py-2 text-sm text-[#f5f1fa] placeholder:text-[#9c8db8]/65 focus:outline-none"
+          className="flex-1 bg-transparent px-2 py-2 text-sm text-[#f7f8f8] placeholder:text-[#7c828d]/65 focus:outline-none"
         />
         <button
           type="submit"
@@ -432,7 +432,7 @@ export const AstroAIView: React.FC<AstroAIViewProps> = ({
           <span className="hidden sm:inline">{t(language, 'அனுப்பு', 'Send')}</span>
         </button>
       </form>
-      <p className="text-[10px] text-center text-[#b9a1e8]/65">
+      <p className="text-[10px] text-center text-[#9da3ae]/65">
         {t(
           language,
           'வழிகாட்டல் மற்றும் கலாச்சாரப் புரிதலுக்காக மட்டுமே. மருத்துவம், சட்டம் அல்லது நிதி முடிவுகளுக்குத் தகுந்த நிபுணரை அணுகவும்.',

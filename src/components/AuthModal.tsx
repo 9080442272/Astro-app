@@ -88,25 +88,25 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 rounded-full p-1.5 text-[#b9a1e8] hover:bg-white/10 transition cursor-pointer"
+          className="absolute right-4 top-4 rounded-full p-1.5 text-[#9da3ae] hover:bg-white/10 transition cursor-pointer"
           aria-label="Close"
         >
           <X className="h-4 w-4" />
         </button>
 
         <div className="flex items-center gap-2.5 mb-5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#D8B45A] to-[#8f6620] text-[#160c28]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#34d399] to-[#10b981] text-[#03140e]">
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="font-display text-2xl font-bold text-[#f5f1fa]">
+            <h2 className="font-display text-2xl font-bold text-[#f7f8f8]">
               {tab === 'signup'
                 ? t(language, 'கணக்கு உருவாக்கவும்', 'Create Account')
                 : tab === 'forgot'
                 ? t(language, 'கடவுச்சொல் மீட்பு', 'Reset Password')
                 : t(language, 'மீண்டும் வருக', 'Welcome Back')}
             </h2>
-            <p className="text-[11px] text-[#b9a1e8]/80">
+            <p className="text-[11px] text-[#9da3ae]/80">
               {isSupabaseConfigured
                 ? t(language, 'Supabase மூலம் பாதுகாக்கப்பட்ட உள்நுழைவு', 'Secured with Supabase Auth')
                 : t(language, 'உள்ளூர் சேமிப்பு முறை (Supabase இணைக்கலாம்)', 'Local Mode — connect Supabase in .env for cloud sync')}
@@ -115,12 +115,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         </div>
 
         {tab !== 'forgot' && (
-          <div className="grid grid-cols-2 rounded-xl bg-[#0e1026]/80 p-1 mb-5 border border-white/10">
+          <div className="grid grid-cols-2 rounded-xl bg-[#0c0d10]/80 p-1 mb-5 border border-white/10">
             <button
               type="button"
               onClick={() => { setTab('login'); setError(''); setInfo(''); }}
               className={`rounded-lg py-2 text-xs font-medium transition cursor-pointer ${
-                tab === 'login' ? 'bg-[#D8B45A]/20 text-[#f2d98d]' : 'text-[#b9a1e8]'
+                tab === 'login' ? 'bg-[#34d399]/20 text-[#6ee7b7]' : 'text-[#9da3ae]'
               }`}
             >
               {t(language, 'உள்நுழைக', 'Sign In')}
@@ -129,7 +129,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               type="button"
               onClick={() => { setTab('signup'); setError(''); setInfo(''); }}
               className={`rounded-lg py-2 text-xs font-medium transition cursor-pointer ${
-                tab === 'signup' ? 'bg-[#D8B45A]/20 text-[#f2d98d]' : 'text-[#b9a1e8]'
+                tab === 'signup' ? 'bg-[#34d399]/20 text-[#6ee7b7]' : 'text-[#9da3ae]'
               }`}
             >
               {t(language, 'பதிவு செய்க', 'Sign Up')}
@@ -140,7 +140,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-3.5">
           {tab === 'signup' && (
             <div>
-              <label className="block text-xs text-[#cfc2ea] mb-1">
+              <label className="block text-xs text-[#9da3ae] mb-1">
                 {t(language, 'முழுப் பெயர்', 'Full Name')}
               </label>
               <input
@@ -149,24 +149,24 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 onChange={(e) => setFullName(e.target.value)}
                 required
                 placeholder={t(language, 'எ.கா. அனன்யா கார்த்திகேயன்', 'e.g. Ananya Karthikeyan')}
-                className="w-full rounded-xl bg-[#0e1026]/80 border border-[#b9a1e8]/20 px-3.5 py-2.5 text-sm text-[#f5f1fa] placeholder:text-[#9c8db8]/55 focus:outline-none focus:border-[#D8B45A]/70"
+                className="w-full rounded-xl bg-[#0c0d10]/80 border border-[#9da3ae]/20 px-3.5 py-2.5 text-sm text-[#f7f8f8] placeholder:text-[#7c828d]/55 focus:outline-none focus:border-[#34d399]/70"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-xs text-[#cfc2ea] mb-1">
+            <label className="block text-xs text-[#9da3ae] mb-1">
               {t(language, 'மின்னஞ்சல்', 'Email Address')}
             </label>
             <div className="relative">
-              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#D8B45A]/70" />
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#34d399]/70" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 placeholder="you@example.com"
-                className="w-full rounded-xl bg-[#0e1026]/80 border border-[#b9a1e8]/20 pl-10 pr-3.5 py-2.5 text-sm text-[#f5f1fa] placeholder:text-[#9c8db8]/55 focus:outline-none focus:border-[#D8B45A]/70"
+                className="w-full rounded-xl bg-[#0c0d10]/80 border border-[#9da3ae]/20 pl-10 pr-3.5 py-2.5 text-sm text-[#f7f8f8] placeholder:text-[#7c828d]/55 focus:outline-none focus:border-[#34d399]/70"
               />
             </div>
           </div>
@@ -174,14 +174,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {tab !== 'forgot' && (
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs text-[#cfc2ea]">
+                <label className="text-xs text-[#9da3ae]">
                   {t(language, 'கடவுச்சொல்', 'Password')}
                 </label>
                 {tab === 'login' && (
                   <button
                     type="button"
                     onClick={() => { setTab('forgot'); setError(''); setInfo(''); }}
-                    className="text-[11px] text-[#D8B45A] hover:underline cursor-pointer"
+                    className="text-[11px] text-[#34d399] hover:underline cursor-pointer"
                   >
                     {t(language, 'மறந்துவிட்டதா?', 'Forgot?')}
                   </button>
@@ -193,7 +193,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 placeholder="••••••••"
-                className="w-full rounded-xl bg-[#0e1026]/80 border border-[#b9a1e8]/20 px-3.5 py-2.5 text-sm text-[#f5f1fa] placeholder:text-[#9c8db8]/55 focus:outline-none focus:border-[#D8B45A]/70"
+                className="w-full rounded-xl bg-[#0c0d10]/80 border border-[#9da3ae]/20 px-3.5 py-2.5 text-sm text-[#f7f8f8] placeholder:text-[#7c828d]/55 focus:outline-none focus:border-[#34d399]/70"
               />
             </div>
           )}
@@ -227,13 +227,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <button
             type="button"
             onClick={() => setTab('login')}
-            className="mt-4 w-full text-center text-xs text-[#b9a1e8] hover:text-[#f2d98d] cursor-pointer"
+            className="mt-4 w-full text-center text-xs text-[#9da3ae] hover:text-[#6ee7b7] cursor-pointer"
           >
             {t(language, '← உள்நுழைவுப் பக்கத்திற்குத் திரும்புக', '← Back to Sign In')}
           </button>
         ) : (
           <>
-            <div className="my-4 flex items-center gap-3 text-[11px] text-[#b9a1e8]/60">
+            <div className="my-4 flex items-center gap-3 text-[11px] text-[#9da3ae]/60">
               <div className="h-px flex-1 bg-white/10" />
               <span>{t(language, 'அல்லது', 'OR')}</span>
               <div className="h-px flex-1 bg-white/10" />
@@ -244,14 +244,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 type="button"
                 onClick={handleGoogle}
                 disabled={loading}
-                className="w-full rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 py-2.5 text-xs font-medium text-[#f5f1fa] transition cursor-pointer"
+                className="w-full rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 py-2.5 text-xs font-medium text-[#f7f8f8] transition cursor-pointer"
               >
                 {t(language, 'Google கணக்கு மூலம் தொடரவும்', 'Continue with Google')}
               </button>
               <button
                 type="button"
                 onClick={onStartDemo}
-                className="w-full rounded-xl border border-[#D8B45A]/30 bg-[#D8B45A]/8 hover:bg-[#D8B45A]/15 py-2.5 text-xs font-medium text-[#f2d98d] transition cursor-pointer"
+                className="w-full rounded-xl border border-[#34d399]/30 bg-[#34d399]/8 hover:bg-[#34d399]/15 py-2.5 text-xs font-medium text-[#6ee7b7] transition cursor-pointer"
               >
                 {t(language, 'டெமோ ஜாதகத்துடன் உடனே பார்க்க', 'Try Clearly Marked Demo Mode')}
               </button>

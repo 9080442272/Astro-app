@@ -44,7 +44,7 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
   return (
     <div ref={containerRef} className="relative">
       <div className="relative">
-        <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#D8B45A]/80 pointer-events-none" />
+        <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#34d399]/80 pointer-events-none" />
         <input
           type="text"
           value={query}
@@ -54,18 +54,18 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
             setOpen(true);
           }}
           placeholder={t(language, 'நகரத்தைத் தேடவும் (எ.கா. சென்னை, மதுரை)', 'Search city (e.g., Chennai, Madurai, London)')}
-          className="w-full rounded-xl bg-[#0e1026]/80 border border-[#b9a1e8]/20 pl-10 pr-4 py-2.5 text-sm text-[#f5f1fa] placeholder:text-[#9c8db8]/60 focus:outline-none focus:border-[#D8B45A]/70 focus:ring-2 focus:ring-[#D8B45A]/20 transition"
+          className="w-full rounded-xl bg-[#0c0d10]/80 border border-[#9da3ae]/20 pl-10 pr-4 py-2.5 text-sm text-[#f7f8f8] placeholder:text-[#7c828d]/60 focus:outline-none focus:border-[#34d399]/70 focus:ring-2 focus:ring-[#34d399]/20 transition"
         />
       </div>
 
       {value && (
-        <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px] text-[#b9a1e8]/80">
+        <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px] text-[#9da3ae]/80">
           <span className="inline-flex items-center gap-1">
-            <Globe2 className="h-3 w-3 text-[#D8B45A]" />
+            <Globe2 className="h-3 w-3 text-[#34d399]" />
             {country}
           </span>
           <span className="inline-flex items-center gap-1">
-            <Clock className="h-3 w-3 text-[#D8B45A]" />
+            <Clock className="h-3 w-3 text-[#34d399]" />
             {timezone}
           </span>
         </div>
@@ -74,9 +74,9 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
       {error && <p className="mt-1 text-xs text-rose-300">{error}</p>}
 
       {open && (
-        <div className="absolute z-40 mt-1.5 w-full max-h-60 overflow-y-auto rounded-xl bg-[#181232] border border-[#D8B45A]/30 shadow-2xl p-1.5">
+        <div className="absolute z-40 mt-1.5 w-full max-h-60 overflow-y-auto rounded-xl bg-[#14161b] border border-[#34d399]/30 shadow-2xl p-1.5">
           {results.length === 0 ? (
-            <div className="px-3 py-3 text-xs text-[#b9a1e8]/70 text-center">
+            <div className="px-3 py-3 text-xs text-[#9da3ae]/70 text-center">
               {t(language, 'நகரம் கிடைக்கவில்லை. அருகிலுள்ள நகரத்தைத் தேர்ந்தெடுக்கவும்.', 'No matching city found. Try a nearby major city.')}
             </div>
           ) : (
@@ -89,18 +89,18 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
                   onSelect(city);
                   setOpen(false);
                 }}
-                className="w-full flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs hover:bg-[#D8B45A]/15 transition cursor-pointer"
+                className="w-full flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs hover:bg-[#34d399]/15 transition cursor-pointer"
               >
                 <div>
-                  <div className="font-medium text-[#f5f1fa]">
+                  <div className="font-medium text-[#f7f8f8]">
                     {language === 'ta' && city.nameTa ? `${city.nameTa} · ${city.name}` : city.name}
                   </div>
-                  <div className="text-[11px] text-[#b9a1e8]/70">
+                  <div className="text-[11px] text-[#9da3ae]/70">
                     {city.state ? `${city.state}, ` : ''}
                     {city.country}
                   </div>
                 </div>
-                <span className="text-[10px] font-mono text-[#D8B45A]/80 shrink-0">{city.tz}</span>
+                <span className="text-[10px] font-mono text-[#34d399]/80 shrink-0">{city.tz}</span>
               </button>
             ))
           )}

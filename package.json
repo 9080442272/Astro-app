@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.4",
+    "@your-username/nila-ui": "file:../ui-design-system",
     "astronomy-engine": "^2.1.19",
     "clsx": "^2.1.1",
     "lucide-react": "^0.511.0",

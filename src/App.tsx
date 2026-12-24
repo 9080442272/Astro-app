@@ -5,12 +5,20 @@ import {
   HeartHandshake,
   LayoutDashboard,
   Menu,
+  Moon,
   Orbit,
+  Search,
   Sparkles,
   Sun,
   UserCircle2,
   X,
 } from 'lucide-react';
+import {
+  CommandMenu,
+  Kbd,
+  useToast,
+  type CommandItem,
+} from '@your-username/nila-ui';
 import { StarfieldBackground } from '@/components/StarfieldBackground';
 import { LandingPage } from '@/components/LandingPage';
 import { AuthModal } from '@/components/AuthModal';
@@ -66,6 +74,16 @@ export function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [reports, setReports] = useState<SavedReport[]>(() => loadSavedReports());
   const [messages, setMessages] = useState<ChatMessage[]>(() => loadChatHistory());
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const { toast } = useToast();
+
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.remove('dark', 'light');
+    html.classList.add(theme);
+    html.setAttribute('data-theme', theme);
+  }, [theme]);
 
   useEffect(() => {
     saveStoredProfile(profile);
@@ -108,7 +126,80 @@ export function App() {
     if (profile) {
       setProfile({ ...profile, preferredLanguage: next });
     }
+    toast({
+      title: next === 'ta' ? 'மொழி: தமிழ்' : 'Language: English',
+      variant: 'success',
+      duration: 1800,
+    });
   };
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      toast({
+        title: next === 'dark' ? 'Obsidian Dark Mode' : 'Daylight Emerald Mode',
+        variant: 'info',
+        duration: 1800,
+      });
+      return next;
+    });
+  };
+
+  const commandItems: CommandItem[] = useMemo(
+    () => [
+      ...NAV_ITEMS.map((item) => {
+        const Icon = ICONS[item.icon as keyof typeof ICONS];
+        return {
+          id: `nav-${item.id}`,
+          label: language === 'ta' ? item.ta : item.en,
+          group: t(language, 'பக்கங்கள்', 'Navigate'),
+          icon: <Icon className="h-4 w-4" />,
+          onSelect: () => {
+            setActiveNav(item.id);
+            setMobileMenuOpen(false);
+          },
+        };
+      }),
+      {
+        id: 'act-lang',
+        label: language === 'ta' ? 'Switch to English' : 'Switch to Tamil (தமிழ்)',
+        group: t(language, 'செயல்கள்', 'Actions'),
+        icon: <Sparkles className="h-4 w-4" />,
+        onSelect: handleToggleLanguage,
+      },
+      {
+        id: 'act-theme',
+        label: theme === 'dark' ? 'Switch to Light Mode (Nila Daylight)' : 'Switch to Dark Mode (Nila Obsidian)',
+        group: t(language, 'செயல்கள்', 'Actions'),
+        icon: theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />,
+        onSelect: handleToggleTheme,
+      },
+      ...(profile
+        ? [
+            {
+              id: 'act-chart-style',
+              label:
+                profile.chartStyle === 'south'
+                  ? 'Switch Kundli to North Indian Chart'
+                  : 'Switch Kundli to South Indian Chart',
+              group: t(language, 'செயல்கள்', 'Actions'),
+              icon: <Compass className="h-4 w-4" />,
+              onSelect: () => {
+                const next = profile.chartStyle === 'south' ? 'north' : 'south';
+                setProfile({ ...profile, chartStyle: next });
+                setActiveNav('kundli');
+                toast({
+                  title: next === 'south' ? 'South Indian Chart' : 'North Indian Chart',
+                  variant: 'success',
+                  duration: 1800,
+                });
+              },
+            },
+          ]
+        : []),
+    ],
+    [language, theme, profile]
+  );
 
   const handleStartDemo = () => {
     const demo = createDemoProfile();
@@ -156,6 +247,12 @@ export function App() {
       createdAt: new Date().toISOString(),
     };
     setReports((prev) => [next, ...prev]);
+    toast({
+      title: t(language, 'அறிக்கை சேமிக்கப்பட்டது', 'Report Saved'),
+      description: title,
+      variant: 'success',
+      duration: 2400,
+    });
   };
 
   const handleSignOut = async () => {
@@ -211,16 +308,16 @@ export function App() {
       <StarfieldBackground />
 
       {/* Desktop Sidebar */}
-      <aside className="no-print hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 z-20 border-r border-white/8 bg-[#0c0e23]/80 backdrop-blur-xl">
+      <aside className="no-print hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 z-20 border-r border-white/8 bg-[#0c0d10]/80 backdrop-blur-xl">
         <div className="px-5 py-5 flex items-center gap-2.5 border-b border-white/8">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#D8B45A] to-[#8f6620] text-[#170c2b] shadow-md">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#34d399] to-[#10b981] text-[#03140e] shadow-md">
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
             <div className="font-display text-2xl font-bold leading-none gold-gradient-text">
               AstroGlow
             </div>
-            <div className="text-[10px] uppercase tracking-[0.16em] text-[#b9a1e8]/75">
+            <div className="text-[10px] uppercase tracking-[0.16em] text-[#9da3ae]/75">
               {t(language, 'தமிழ் ஜோதிடம்', 'Vedic AI')}
             </div>
           </div>
@@ -237,27 +334,49 @@ export function App() {
                 onClick={() => setActiveNav(item.id)}
                 className={`w-full flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition cursor-pointer ${
                   active
-                    ? 'bg-gradient-to-r from-[#D8B45A]/22 to-[#D8B45A]/5 text-[#f2d98d] border border-[#D8B45A]/35 shadow-sm'
-                    : 'text-[#c9badf] hover:bg-white/[0.05] hover:text-[#f5f1fa] border border-transparent'
+                    ? 'bg-gradient-to-r from-[#34d399]/22 to-[#34d399]/5 text-[#6ee7b7] border border-[#34d399]/35 shadow-sm'
+                    : 'text-[#9da3ae] hover:bg-white/[0.05] hover:text-[#f7f8f8] border border-transparent'
                 }`}
               >
-                <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-[#D8B45A]' : 'text-[#b9a1e8]/75'}`} />
+                <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-[#34d399]' : 'text-[#9da3ae]/75'}`} />
                 <span className="truncate">{language === 'ta' ? item.ta : item.en}</span>
               </button>
             );
           })}
         </nav>
 
-        <div className="p-4 border-t border-white/8 space-y-3">
+        <div className="p-4 border-t border-white/8 space-y-2.5">
           <button
             type="button"
-            onClick={handleToggleLanguage}
-            className="w-full rounded-xl border border-[#b9a1e8]/25 bg-white/5 px-3 py-2 text-xs font-medium text-[#dcd0f6] hover:border-[#D8B45A]/50 transition cursor-pointer"
+            onClick={() => setCommandOpen(true)}
+            className="w-full flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#101114]/80 px-3 py-2 text-xs text-[#9da3ae] hover:border-[#34d399]/40 hover:text-[#f7f8f8] transition cursor-pointer"
           >
-            {language === 'ta' ? 'Switch to English' : 'தமிழுக்கு மாற'}
+            <span className="inline-flex items-center gap-2">
+              <Search className="h-3.5 w-3.5 text-[#34d399]" />
+              <span>{t(language, 'விரைவுத் தேடல்', 'Command Menu')}</span>
+            </span>
+            <Kbd keys={['⌘', 'K']} size="sm" />
           </button>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={handleToggleLanguage}
+              className="rounded-xl border border-[#9da3ae]/20 bg-white/5 px-2.5 py-2 text-[11px] font-medium text-[#c8ccd4] hover:border-[#34d399]/45 transition cursor-pointer"
+            >
+              {language === 'ta' ? 'English' : 'தமிழ்'}
+            </button>
+            <button
+              type="button"
+              onClick={handleToggleTheme}
+              className="inline-flex items-center justify-center gap-1 rounded-xl border border-[#9da3ae]/20 bg-white/5 px-2.5 py-2 text-[11px] font-medium text-[#c8ccd4] hover:border-[#34d399]/45 transition cursor-pointer"
+              title="Toggle Nila UI Dark / Light Mode"
+            >
+              {theme === 'dark' ? <Sun className="h-3.5 w-3.5 text-[#34d399]" /> : <Moon className="h-3.5 w-3.5 text-[#34d399]" />}
+              <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+            </button>
+          </div>
           {profile.provider === 'demo' && (
-            <div className="rounded-xl bg-amber-500/10 border border-amber-400/25 px-3 py-2 text-[10px] text-amber-200 text-center">
+            <div className="rounded-xl bg-[#34d399]/10 border border-[#34d399]/25 px-3 py-1.5 text-[10px] text-[#6ee7b7] text-center">
               {t(language, 'டெமோ முறை · மாதிரி பிறப்பு விவரம்', 'Demo Mode · Sample Birth Data')}
             </div>
           )}
@@ -267,9 +386,9 @@ export function App() {
       {/* Main Content Area */}
       <div className="relative z-10 flex-1 flex flex-col min-w-0 lg:pl-64">
         {/* Mobile Header */}
-        <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-white/8 bg-[#0b0d1f]/80 backdrop-blur-xl px-4 py-3 lg:hidden">
+        <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-white/8 bg-[#08090a]/80 backdrop-blur-xl px-4 py-3 lg:hidden">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#D8B45A] to-[#8f6620] text-[#170c2b]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#34d399] to-[#10b981] text-[#03140e]">
               <Sparkles className="h-4 w-4" />
             </div>
             <span className="font-display text-xl font-bold gold-gradient-text">AstroGlow</span>
@@ -278,14 +397,14 @@ export function App() {
             <button
               type="button"
               onClick={handleToggleLanguage}
-              className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-[#dcd0f6]"
+              className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-[#c8ccd4]"
             >
               {language === 'ta' ? 'EN' : 'தமிழ்'}
             </button>
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="rounded-lg border border-white/15 bg-white/5 p-1.5 text-[#f5f1fa]"
+              className="rounded-lg border border-white/15 bg-white/5 p-1.5 text-[#f7f8f8]"
               aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -295,7 +414,7 @@ export function App() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="no-print fixed inset-0 top-[57px] z-40 bg-[#0b0d1f]/95 backdrop-blur-xl p-4 lg:hidden overflow-y-auto">
+          <div className="no-print fixed inset-0 top-[57px] z-40 bg-[#08090a]/95 backdrop-blur-xl p-4 lg:hidden overflow-y-auto">
             <div className="space-y-1.5">
               {NAV_ITEMS.map((item) => {
                 const Icon = ICONS[item.icon as keyof typeof ICONS];
@@ -310,8 +429,8 @@ export function App() {
                     }}
                     className={`w-full flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium ${
                       active
-                        ? 'bg-[#D8B45A]/20 text-[#f2d98d] border border-[#D8B45A]/35'
-                        : 'text-[#d6c9ee] border border-transparent hover:bg-white/5'
+                        ? 'bg-[#34d399]/20 text-[#6ee7b7] border border-[#34d399]/35'
+                        : 'text-[#c8ccd4] border border-transparent hover:bg-white/5'
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -383,7 +502,7 @@ export function App() {
         </main>
 
         {/* Mobile Bottom Tab Bar */}
-        <nav className="no-print fixed bottom-0 inset-x-0 z-30 flex items-center justify-around border-t border-white/10 bg-[#0b0d1f]/90 backdrop-blur-xl py-2 px-1 lg:hidden">
+        <nav className="no-print fixed bottom-0 inset-x-0 z-30 flex items-center justify-around border-t border-white/10 bg-[#08090a]/90 backdrop-blur-xl py-2 px-1 lg:hidden">
           {NAV_ITEMS.filter((i) => ['home', 'kundli', 'match', 'panchangam', 'ai'].includes(i.id)).map((item) => {
             const Icon = ICONS[item.icon as keyof typeof ICONS];
             const active = activeNav === item.id;
@@ -393,7 +512,7 @@ export function App() {
                 type="button"
                 onClick={() => setActiveNav(item.id)}
                 className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] ${
-                  active ? 'text-[#f2d98d]' : 'text-[#b9a1e8]/75'
+                  active ? 'text-[#6ee7b7]' : 'text-[#9da3ae]/75'
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -409,6 +528,14 @@ export function App() {
           })}
         </nav>
       </div>
+
+      {/* Nila UI Cmd+K Command Palette */}
+      <CommandMenu
+        open={commandOpen}
+        onOpenChange={setCommandOpen}
+        items={commandItems}
+        placeholder={t(language, 'பக்கம் அல்லது செயலைத் தேடவும்...', 'Search pages, chart styles, language, theme...')}
+      />
     </div>
   );
 }

@@ -1,104 +1,197 @@
 @import "tailwindcss";
+@import "@your-username/nila-ui/tokens.css";
+@source "../node_modules/@your-username/nila-ui/dist";
 
-@theme {
-  --color-cosmic-obsidian: #0b0d1f;
-  --color-midnight: #11152e;
-  --color-deep-purple: #24113f;
-  --color-royal-violet: #351b5c;
-  --color-gold: #d8b45a;
-  --color-gold-light: #f2d98d;
-  --color-gold-dark: #a6822f;
-  --color-lavender: #b9a1e8;
-  --color-lavender-soft: #dcd0f6;
-  --color-surface-card: rgba(24, 18, 49, 0.68);
-  --color-surface-border: rgba(185, 161, 232, 0.16);
-  --color-gold-border: rgba(216, 180, 90, 0.32);
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where(.light, .light *, [data-theme="light"], [data-theme="light"] *));
+
+/* Map Nila UI design tokens into Tailwind CSS v4 */
+@theme inline {
+  --color-primary-50: var(--ds-primary-50);
+  --color-primary-100: var(--ds-primary-100);
+  --color-primary-200: var(--ds-primary-200);
+  --color-primary-300: var(--ds-primary-300);
+  --color-primary-400: var(--ds-primary-400);
+  --color-primary-500: var(--ds-primary-500);
+  --color-primary-600: var(--ds-primary-600);
+  --color-primary-700: var(--ds-primary-700);
+  --color-primary-800: var(--ds-primary-800);
+  --color-primary-900: var(--ds-primary-900);
+  --color-primary-950: var(--ds-primary-950);
+
+  --color-neutral-0: var(--ds-neutral-0);
+  --color-neutral-50: var(--ds-neutral-50);
+  --color-neutral-100: var(--ds-neutral-100);
+  --color-neutral-200: var(--ds-neutral-200);
+  --color-neutral-300: var(--ds-neutral-300);
+  --color-neutral-400: var(--ds-neutral-400);
+  --color-neutral-500: var(--ds-neutral-500);
+  --color-neutral-600: var(--ds-neutral-600);
+  --color-neutral-700: var(--ds-neutral-700);
+  --color-neutral-800: var(--ds-neutral-800);
+  --color-neutral-900: var(--ds-neutral-900);
+  --color-neutral-950: var(--ds-neutral-950);
+
+  --color-success: var(--ds-success);
+  --color-success-hover: var(--ds-success-hover);
+  --color-success-subtle: var(--ds-success-subtle);
+  --color-success-border: var(--ds-success-border);
+  --color-success-text: var(--ds-success-text);
+  --color-success-foreground: var(--ds-success-foreground);
+
+  --color-warning: var(--ds-warning);
+  --color-warning-hover: var(--ds-warning-hover);
+  --color-warning-subtle: var(--ds-warning-subtle);
+  --color-warning-border: var(--ds-warning-border);
+  --color-warning-text: var(--ds-warning-text);
+  --color-warning-foreground: var(--ds-warning-foreground);
+
+  --color-error: var(--ds-error);
+  --color-error-hover: var(--ds-error-hover);
+  --color-error-subtle: var(--ds-error-subtle);
+  --color-error-border: var(--ds-error-border);
+  --color-error-text: var(--ds-error-text);
+  --color-error-foreground: var(--ds-error-foreground);
+
+  --color-info: var(--ds-info);
+  --color-info-hover: var(--ds-info-hover);
+  --color-info-subtle: var(--ds-info-subtle);
+  --color-info-border: var(--ds-info-border);
+  --color-info-text: var(--ds-info-text);
+  --color-info-foreground: var(--ds-info-foreground);
+
+  --color-bg-canvas: var(--ds-bg-canvas);
+  --color-bg-subtle: var(--ds-bg-subtle);
+  --color-bg-surface: var(--ds-bg-surface);
+  --color-bg-surface-elevated: var(--ds-bg-surface-elevated);
+  --color-bg-muted: var(--ds-bg-muted);
+  --color-bg-inverse: var(--ds-bg-inverse);
+
+  --color-text-primary: var(--ds-text-primary);
+  --color-text-secondary: var(--ds-text-secondary);
+  --color-text-muted: var(--ds-text-muted);
+  --color-text-disabled: var(--ds-text-disabled);
+  --color-text-inverse: var(--ds-text-inverse);
+
+  --color-border-subtle: var(--ds-border-subtle);
+  --color-border-default: var(--ds-border-default);
+  --color-border-strong: var(--ds-border-strong);
+  --color-ring-focus: var(--ds-ring-focus);
+
+  --color-brand: var(--ds-brand);
+  --color-brand-hover: var(--ds-brand-hover);
+  --color-brand-active: var(--ds-brand-active);
+  --color-brand-subtle: var(--ds-brand-subtle);
+  --color-brand-subtle-hover: var(--ds-brand-subtle-hover);
+  --color-brand-text: var(--ds-brand-text);
+  --color-brand-foreground: var(--ds-brand-foreground);
 
   --font-display: "Cormorant Garamond", "Noto Serif Tamil", Georgia, serif;
   --font-sans: "Inter", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-highlight: var(--ds-highlight-top);
+  --shadow-highlight-subtle: var(--ds-highlight-subtle);
+  --shadow-xs: var(--ds-shadow-xs);
+  --shadow-sm: var(--ds-shadow-sm);
+  --shadow-md: var(--ds-shadow-md);
+  --shadow-lg: var(--ds-shadow-lg);
+  --shadow-xl: var(--ds-shadow-xl);
+  --shadow-focus: var(--ds-shadow-focus);
+
+  --ease-linear-ui: var(--ds-ease-out);
+  --ease-out-expo: var(--ease-out-expo);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    background-color: var(--ds-bg-canvas);
+    color: var(--ds-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #0b0d1f;
+    background-color: var(--ds-bg-canvas);
     background-image:
-      radial-gradient(ellipse 80% 55% at 18% 8%, rgba(58, 25, 102, 0.58) 0%, transparent 60%),
-      radial-gradient(ellipse 70% 50% at 88% 15%, rgba(27, 36, 92, 0.62) 0%, transparent 58%),
-      radial-gradient(ellipse 60% 45% at 50% 92%, rgba(36, 17, 63, 0.65) 0%, transparent 60%),
-      linear-gradient(160deg, #0b0d1f 0%, #11152e 45%, #1c1032 100%);
+      radial-gradient(ellipse 75% 45% at 50% -10%, rgba(52, 211, 153, 0.1) 0%, transparent 62%),
+      radial-gradient(ellipse 55% 40% at 88% 12%, rgba(16, 185, 129, 0.06) 0%, transparent 60%);
     background-attachment: fixed;
-    color: #f5f1fa;
+    color: var(--ds-text-primary);
     min-height: 100vh;
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
   }
 }
 
-/* Selective Glassmorphism Panels */
+/* Nila UI Surface Panels (preserving class names across all AstroGlow views) */
 .glass-panel {
-  background: linear-gradient(145deg, rgba(31, 20, 58, 0.72) 0%, rgba(17, 21, 46, 0.66) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(185, 161, 232, 0.16);
-  box-shadow:
-    0 12px 40px -12px rgba(4, 3, 14, 0.65),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  background: linear-gradient(180deg, rgba(20, 22, 27, 0.84) 0%, rgba(16, 17, 20, 0.88) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--ds-border-subtle);
+  box-shadow: var(--ds-highlight-subtle), var(--ds-shadow-md);
 }
 
 .glass-panel-gold {
-  background: linear-gradient(145deg, rgba(44, 24, 70, 0.78) 0%, rgba(19, 22, 50, 0.74) 100%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(216, 180, 90, 0.34);
+  background: linear-gradient(180deg, rgba(20, 25, 24, 0.9) 0%, rgba(14, 17, 19, 0.92) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(52, 211, 153, 0.28);
   box-shadow:
-    0 18px 48px -16px rgba(4, 3, 14, 0.75),
-    0 0 36px -14px rgba(216, 180, 90, 0.22),
-    inset 0 1px 0 0 rgba(242, 217, 141, 0.15);
+    inset 0 1px 0 rgba(110, 231, 183, 0.16),
+    0 14px 36px -14px rgba(0, 0, 0, 0.7),
+    0 0 32px -16px rgba(52, 211, 153, 0.24);
 }
 
 .glass-subtle {
-  background: rgba(17, 21, 46, 0.55);
-  border: 1px solid rgba(185, 161, 232, 0.12);
+  background: rgba(12, 13, 16, 0.72);
+  border: 1px solid var(--ds-border-subtle);
+  box-shadow: var(--ds-highlight-subtle);
 }
 
+/* Nila UI Emerald Mint Gradient Display Text */
 .gold-gradient-text {
-  background: linear-gradient(125deg, #f6e3a8 0%, #d8b45a 48%, #c79a38 100%);
+  background: linear-gradient(125deg, #d1fae5 0%, #6ee7b7 42%, #34d399 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+/* Nila UI Primary Emerald Mint Action Button (WCAG AAA #03140E text) */
 .gold-button {
-  background: linear-gradient(135deg, #e5c670 0%, #d8b45a 55%, #b89139 100%);
-  color: #160c28;
+  background: linear-gradient(180deg, #6ee7b7 0%, #34d399 50%, #10b981 100%);
+  color: #03140e;
   font-weight: 600;
-  box-shadow: 0 8px 24px -6px rgba(216, 180, 90, 0.45);
-  transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  border: 1px solid rgba(167, 243, 208, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 8px 24px -8px rgba(52, 211, 153, 0.45);
+  transition: transform 0.16s var(--ease-out-expo), box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .gold-button:hover:not(:disabled) {
   transform: translateY(-1px);
-  filter: brightness(1.06);
-  box-shadow: 0 12px 28px -6px rgba(216, 180, 90, 0.6);
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 12px 28px -8px rgba(52, 211, 153, 0.6);
 }
 
 .gold-button:active:not(:disabled) {
   transform: translateY(0px);
 }
 
-/* Celestial Subtle Animations */
+/* Subtle Animations */
 @keyframes floatSlow {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-8px) rotate(1.5deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
 }
 
 @keyframes spinVerySlow {
@@ -107,12 +200,12 @@
 }
 
 @keyframes pulseAura {
-  0%, 100% { opacity: 0.42; transform: scale(1); }
-  50% { opacity: 0.72; transform: scale(1.06); }
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.05); }
 }
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -129,26 +222,26 @@
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.35s ease-out both;
+  animation: fadeInUp 0.32s var(--ease-out-expo) both;
 }
 
-/* Custom sleek scrollbar */
+/* Sleek Nila UI Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(11, 13, 31, 0.7);
+  background: var(--ds-bg-canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(185, 161, 232, 0.25);
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(216, 180, 90, 0.45);
+  background: rgba(52, 211, 153, 0.45);
 }
 
-/* Print / PDF Styles for Kundli Export (preserves Tamil & English Unicode crisply) */
+/* Print / PDF Styles */
 @media print {
   @page {
     size: A4 portrait;
@@ -158,7 +251,7 @@
   body {
     background: #ffffff !important;
     background-image: none !important;
-    color: #161026 !important;
+    color: #101114 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -174,16 +267,16 @@
   .glass-panel,
   .glass-panel-gold,
   .glass-subtle {
-    background: #f9f7fc !important;
-    border: 1px solid #d4cbe5 !important;
+    background: #f8f9fb !important;
+    border: 1px solid #d4d8e0 !important;
     box-shadow: none !important;
     backdrop-filter: none !important;
-    color: #161026 !important;
+    color: #101114 !important;
     break-inside: avoid;
   }
 
   .print-dark-text,
   .print-dark-text * {
-    color: #161026 !important;
+    color: #101114 !important;
   }
 }
