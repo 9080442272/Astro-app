@@ -151,6 +151,8 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
               value={city}
               country={country}
               timezone={timezone}
+              latitude={lat}
+              longitude={lon}
               language={language}
               onSelect={handleSelectCity}
             />

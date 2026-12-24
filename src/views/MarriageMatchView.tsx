@@ -20,7 +20,11 @@ import { CityAutocomplete } from '@/components/CityAutocomplete';
 import { ShareCardModal, type ShareCardPayload } from '@/components/ShareCardModal';
 import { NAKSHATRAS, RASIS } from '@/data/vedicConstants';
 import { calculateBirthChart } from '@/lib/ephemeris';
-import { calculateMarriageCompatibility } from '@/lib/compatibility';
+import {
+  calculateCompatibilityFromRasiStar,
+  calculateMarriageCompatibility,
+  type RasiStarInput,
+} from '@/lib/compatibility';
 import { DEMO_PARTNER_DETAILS } from '@/services/supabase';
 import type { BirthDetails, CityInfo, Language } from '@/types/astrology';
 import { t } from '@/lib/i18n';
@@ -36,22 +40,97 @@ export const MarriageMatchView: React.FC<MarriageMatchViewProps> = ({
   language,
   onSaveReport,
 }) => {
+  const [matchMode, setMatchMode] = useState<'birth' | 'rasi'>('birth');
   const [bride, setBride] = useState<BirthDetails>(primaryBirthDetails);
   const [groom, setGroom] = useState<BirthDetails>(DEMO_PARTNER_DETAILS);
+  const [brideRasiStar, setBrideRasiStar] = useState<RasiStarInput>(() => {
+    try {
+      const c = calculateBirthChart(primaryBirthDetails);
+      return {
+        fullName: primaryBirthDetails.fullName,
+        rasiIndex: c.rasiIndex,
+        nakshatraIndex: c.nakshatraIndex,
+        pada: c.nakshatraPada,
+        hasDosham: c.dosham.isPresent,
+      };
+    } catch {
+      return { fullName: primaryBirthDetails.fullName, rasiIndex: 1, nakshatraIndex: 3, pada: 1, hasDosham: false };
+    }
+  });
+  const [groomRasiStar, setGroomRasiStar] = useState<RasiStarInput>(() => {
+    try {
+      const c = calculateBirthChart(DEMO_PARTNER_DETAILS);
+      return {
+        fullName: DEMO_PARTNER_DETAILS.fullName,
+        rasiIndex: c.rasiIndex,
+        nakshatraIndex: c.nakshatraIndex,
+        pada: c.nakshatraPada,
+        hasDosham: c.dosham.isPresent,
+      };
+    } catch {
+      return { fullName: DEMO_PARTNER_DETAILS.fullName, rasiIndex: 3, nakshatraIndex: 7, pada: 2, hasDosham: false };
+    }
+  });
   const [computed, setComputed] = useState(true);
   const [savedNotice, setSavedNotice] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
 
-  const report = useMemo(() => {
-    if (!computed) return null;
+  const brideCalc = useMemo(() => {
     try {
-      const bChart = calculateBirthChart(bride);
-      const gChart = calculateBirthChart(groom);
-      return calculateMarriageCompatibility(bChart, gChart);
+      return calculateBirthChart(bride);
     } catch {
       return null;
     }
-  }, [bride, groom, computed]);
+  }, [bride]);
+
+  const groomCalc = useMemo(() => {
+    try {
+      return calculateBirthChart(groom);
+    } catch {
+      return null;
+    }
+  }, [groom]);
+
+  const report = useMemo(() => {
+    if (!computed) return null;
+    try {
+      if (matchMode === 'rasi') {
+        return calculateCompatibilityFromRasiStar(brideRasiStar, groomRasiStar);
+      }
+      if (!brideCalc || !groomCalc) return null;
+      return calculateMarriageCompatibility(brideCalc, groomCalc);
+    } catch {
+      return null;
+    }
+  }, [matchMode, brideRasiStar, groomRasiStar, brideCalc, groomCalc, computed]);
+
+  const switchMode = (next: 'birth' | 'rasi') => {
+    if (next === 'rasi' && matchMode === 'birth') {
+      if (brideCalc) {
+        setBrideRasiStar({
+          fullName: bride.fullName,
+          rasiIndex: brideCalc.rasiIndex,
+          nakshatraIndex: brideCalc.nakshatraIndex,
+          pada: brideCalc.nakshatraPada,
+          hasDosham: brideCalc.dosham.isPresent,
+        });
+      }
+      if (groomCalc) {
+        setGroomRasiStar({
+          fullName: groom.fullName,
+          rasiIndex: groomCalc.rasiIndex,
+          nakshatraIndex: groomCalc.nakshatraIndex,
+          pada: groomCalc.nakshatraPada,
+          hasDosham: groomCalc.dosham.isPresent,
+        });
+      }
+    }
+    setMatchMode(next);
+  };
+
+  // Authentic Vedic mapping: derive Rasi from Nakshatra + Pada (9 padas per sign)
+  const rasiForStarPada = (nakIdx: number, pada: number) =>
+    Math.floor((nakIdx * 4 + (pada - 1)) / 9) % 12;
 
   const updatePerson = (
     setter: React.Dispatch<React.SetStateAction<BirthDetails>>,
@@ -110,8 +189,10 @@ export const MarriageMatchView: React.FC<MarriageMatchViewProps> = ({
             <button
               type="button"
               onClick={() => {
+                const bName = matchMode === 'rasi' ? brideRasiStar.fullName : bride.fullName;
+                const gName = matchMode === 'rasi' ? groomRasiStar.fullName : groom.fullName;
                 onSaveReport(
-                  `${bride.fullName} & ${groom.fullName} — Compatibility`,
+                  `${bName} & ${gName} — Compatibility`,
                   `${report.poruthamPassed}/10 Porutham · ${report.gunaTotal}/36 Guna Milan · Score ${report.overallScore}%`
                 );
                 setSavedNotice(true);
@@ -126,19 +207,54 @@ export const MarriageMatchView: React.FC<MarriageMatchViewProps> = ({
         )}
       </div>
 
+      {/* Input Mode Toggle */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex rounded-xl bg-[#0c0d10]/85 p-1 border border-white/10">
+          <button
+            type="button"
+            onClick={() => switchMode('birth')}
+            className={`rounded-lg px-4 py-2 text-xs font-medium transition cursor-pointer ${
+              matchMode === 'birth' ? 'bg-[#34d399]/22 text-[#6ee7b7]' : 'text-[#9da3ae] hover:text-[#f7f8f8]'
+            }`}
+          >
+            {t(language, 'பிறப்பு விவரம் மூலம்', 'By Birth Details')}
+          </button>
+          <button
+            type="button"
+            onClick={() => switchMode('rasi')}
+            className={`rounded-lg px-4 py-2 text-xs font-medium transition cursor-pointer ${
+              matchMode === 'rasi' ? 'bg-[#34d399]/22 text-[#6ee7b7]' : 'text-[#9da3ae] hover:text-[#f7f8f8]'
+            }`}
+          >
+            {t(language, 'ராசி & நட்சத்திரம் மூலம்', 'By Rasi & Star')}
+          </button>
+        </div>
+        <span className="text-[11px] text-[#9da3ae]/80">
+          {matchMode === 'rasi'
+            ? t(language, 'பிறந்த நேரம் தெரியாதவர்களுக்கு எளிய முறை', 'No exact birth time needed — select Rasi & Nakshatra directly')
+            : t(language, 'ராசி & நட்சத்திரம் தானாக கணிக்கப்படும்', 'Rasi & Star auto-calculate below each birthplace')}
+        </span>
+      </div>
+
       {/* Two Person Forms */}
       <div className="grid gap-5 lg:grid-cols-2">
         {[
           {
-            label: t(language, 'பெண் விவரங்கள் (Bride)', "Bride's Birth Details"),
+            label: t(language, 'பெண் விவரங்கள் (Bride)', "Bride's Details"),
             data: bride,
             setter: setBride,
+            calc: brideCalc,
+            rs: brideRasiStar,
+            setRs: setBrideRasiStar,
             accent: 'text-pink-200',
           },
           {
-            label: t(language, 'ஆண் விவரங்கள் (Groom)', "Groom's Birth Details"),
+            label: t(language, 'ஆண் விவரங்கள் (Groom)', "Groom's Details"),
             data: groom,
             setter: setGroom,
+            calc: groomCalc,
+            rs: groomRasiStar,
+            setRs: setGroomRasiStar,
             accent: 'text-sky-200',
           },
         ].map((person) => (
@@ -152,47 +268,182 @@ export const MarriageMatchView: React.FC<MarriageMatchViewProps> = ({
               </label>
               <input
                 type="text"
-                value={person.data.fullName}
-                onChange={(e) => updatePerson(person.setter, { fullName: e.target.value })}
+                value={matchMode === 'rasi' ? person.rs.fullName : person.data.fullName}
+                onChange={(e) => {
+                  if (matchMode === 'rasi') {
+                    person.setRs((prev) => ({ ...prev, fullName: e.target.value }));
+                  } else {
+                    updatePerson(person.setter, { fullName: e.target.value });
+                  }
+                }}
                 className="w-full rounded-xl bg-[#0c0d10]/80 border border-[#9da3ae]/20 px-3.5 py-2 text-sm text-[#f7f8f8] focus:outline-none focus:border-[#34d399]/70"
               />
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-[11px] text-[#9da3ae]/80 mb-1">
-                  {t(language, 'பிறந்த தேதி', 'Date')}
+
+            {matchMode === 'birth' ? (
+              <>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] text-[#9da3ae]/80 mb-1">
+                      {t(language, 'பிறந்த தேதி', 'Date')}
+                    </label>
+                    <input
+                      type="date"
+                      value={person.data.date}
+                      onChange={(e) => updatePerson(person.setter, { date: e.target.value })}
+                      className="w-full rounded-xl bg-[#0c0d10]/80 border border-[#9da3ae]/20 px-3 py-2 text-xs text-[#f7f8f8] focus:outline-none focus:border-[#34d399]/70"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] text-[#9da3ae]/80 mb-1">
+                      {t(language, 'பிறந்த நேரம்', 'Time')}
+                    </label>
+                    <input
+                      type="time"
+                      value={person.data.time}
+                      onChange={(e) => updatePerson(person.setter, { time: e.target.value })}
+                      className="w-full rounded-xl bg-[#0c0d10]/80 border border-[#9da3ae]/20 px-3 py-2 text-xs text-[#f7f8f8] focus:outline-none focus:border-[#34d399]/70"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-[11px] text-[#9da3ae]/80 mb-1">
+                    {t(language, 'பிறந்த இடம்', 'Birthplace')}
+                  </label>
+                  <CityAutocomplete
+                    value={person.data.city}
+                    country={person.data.country}
+                    timezone={person.data.timezone}
+                    latitude={person.data.latitude}
+                    longitude={person.data.longitude}
+                    language={language}
+                    onSelect={(c) => applyCity(person.setter, c)}
+                  />
+                </div>
+
+                {/* Live Calculated Rasi & Star Section */}
+                {person.calc && (
+                  <div className="rounded-xl bg-[#0c0d10]/70 border border-[#34d399]/22 p-3 mt-1">
+                    <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-[#34d399] font-semibold mb-1.5">
+                      <span>{t(language, 'ராசி & நட்சத்திரம் (கணிக்கப்பட்டது)', 'Rasi & Star (Auto-Calculated)')}</span>
+                      <button
+                        type="button"
+                        onClick={() => switchMode('rasi')}
+                        className="text-[#9da3ae] hover:text-[#6ee7b7] underline underline-offset-2 normal-case font-normal cursor-pointer"
+                      >
+                        {t(language, 'நேரடியாக மாற்று', 'Edit manually')}
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 text-xs">
+                      <div>
+                        <div className="text-[10px] text-[#7c828d]">{t(language, 'ராசி', 'Rasi')}</div>
+                        <div className="font-semibold text-[#f7f8f8] truncate">
+                          {RASIS[person.calc.rasiIndex].symbol} {language === 'ta' ? RASIS[person.calc.rasiIndex].ta : RASIS[person.calc.rasiIndex].en}
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-[10px] text-[#7c828d]">{t(language, 'நட்சத்திரம்', 'Star')}</div>
+                        <div className="font-semibold text-[#f7f8f8] truncate">
+                          {language === 'ta' ? NAKSHATRAS[person.calc.nakshatraIndex].ta : NAKSHATRAS[person.calc.nakshatraIndex].en}
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-[10px] text-[#7c828d]">{t(language, 'பாதம்', 'Pada')}</div>
+                        <div className="font-semibold text-[#6ee7b7]">Pada {person.calc.nakshatraPada}</div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </>
+            ) : (
+              /* Direct Rasi & Star (Nakshatra) Input Section */
+              <div className="space-y-3 rounded-xl bg-[#0c0d10]/70 border border-[#34d399]/22 p-3.5">
+                <div className="text-[10px] uppercase tracking-wider text-[#34d399] font-semibold">
+                  {t(language, 'ராசி & நட்சத்திர விவரங்கள்', 'Rasi & Star (Nakshatra) Details')}
+                </div>
+
+                <div>
+                  <label className="block text-[11px] text-[#9da3ae] mb-1">
+                    {t(language, 'ஜென்ம நட்சத்திரம் (Birth Star)', 'Birth Star (Nakshatra)')}
+                  </label>
+                  <select
+                    value={person.rs.nakshatraIndex}
+                    onChange={(e) => {
+                      const nakIdx = Number(e.target.value);
+                      person.setRs((prev) => ({
+                        ...prev,
+                        nakshatraIndex: nakIdx,
+                        rasiIndex: rasiForStarPada(nakIdx, prev.pada),
+                      }));
+                    }}
+                    className="w-full rounded-xl bg-[#101114] border border-white/15 px-3 py-2 text-xs text-[#f7f8f8] focus:outline-none focus:border-[#34d399]/70 cursor-pointer"
+                  >
+                    {NAKSHATRAS.map((n) => (
+                      <option key={n.index} value={n.index} className="bg-[#101114]">
+                        {language === 'ta' ? `${n.ta} (${n.en})` : `${n.en} (${n.ta})`}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] text-[#9da3ae] mb-1">
+                      {t(language, 'பாதம் (Pada)', 'Pada')}
+                    </label>
+                    <select
+                      value={person.rs.pada}
+                      onChange={(e) => {
+                        const pada = Number(e.target.value);
+                        person.setRs((prev) => ({
+                          ...prev,
+                          pada,
+                          rasiIndex: rasiForStarPada(prev.nakshatraIndex, pada),
+                        }));
+                      }}
+                      className="w-full rounded-xl bg-[#101114] border border-white/15 px-3 py-2 text-xs text-[#f7f8f8] focus:outline-none focus:border-[#34d399]/70 cursor-pointer"
+                    >
+                      {[1, 2, 3, 4].map((p) => (
+                        <option key={p} value={p} className="bg-[#101114]">
+                          Pada {p}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] text-[#9da3ae] mb-1">
+                      {t(language, 'ராசி (Moon Sign)', 'Rasi (Moon Sign)')}
+                    </label>
+                    <select
+                      value={person.rs.rasiIndex}
+                      onChange={(e) =>
+                        person.setRs((prev) => ({ ...prev, rasiIndex: Number(e.target.value) }))
+                      }
+                      className="w-full rounded-xl bg-[#101114] border border-white/15 px-3 py-2 text-xs text-[#f7f8f8] focus:outline-none focus:border-[#34d399]/70 cursor-pointer"
+                    >
+                      {RASIS.map((r) => (
+                        <option key={r.index} value={r.index} className="bg-[#101114]">
+                          {r.symbol} {language === 'ta' ? `${r.ta} (${r.en})` : r.en}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <label className="flex items-center justify-between gap-2 rounded-lg bg-white/[0.03] border border-white/10 px-3 py-2 text-xs text-[#c8ccd4] cursor-pointer">
+                  <span>{t(language, 'செவ்வாய் / மங்கள தோஷம் உள்ளதா?', 'Has Chevvai / Manglik Dosham?')}</span>
+                  <input
+                    type="checkbox"
+                    checked={person.rs.hasDosham}
+                    onChange={(e) =>
+                      person.setRs((prev) => ({ ...prev, hasDosham: e.target.checked }))
+                    }
+                    className="h-4 w-4 accent-[#34d399] cursor-pointer"
+                  />
                 </label>
-                <input
-                  type="date"
-                  value={person.data.date}
-                  onChange={(e) => updatePerson(person.setter, { date: e.target.value })}
-                  className="w-full rounded-xl bg-[#0c0d10]/80 border border-[#9da3ae]/20 px-3 py-2 text-xs text-[#f7f8f8] focus:outline-none focus:border-[#34d399]/70"
-                />
               </div>
-              <div>
-                <label className="block text-[11px] text-[#9da3ae]/80 mb-1">
-                  {t(language, 'பிறந்த நேரம்', 'Time')}
-                </label>
-                <input
-                  type="time"
-                  value={person.data.time}
-                  onChange={(e) => updatePerson(person.setter, { time: e.target.value })}
-                  className="w-full rounded-xl bg-[#0c0d10]/80 border border-[#9da3ae]/20 px-3 py-2 text-xs text-[#f7f8f8] focus:outline-none focus:border-[#34d399]/70"
-                />
-              </div>
-            </div>
-            <div>
-              <label className="block text-[11px] text-[#9da3ae]/80 mb-1">
-                {t(language, 'பிறந்த இடம்', 'Birthplace')}
-              </label>
-              <CityAutocomplete
-                value={person.data.city}
-                country={person.data.country}
-                timezone={person.data.timezone}
-                language={language}
-                onSelect={(c) => applyCity(person.setter, c)}
-              />
-            </div>
+            )}
           </div>
         ))}
       </div>
@@ -411,7 +662,7 @@ export const MarriageMatchView: React.FC<MarriageMatchViewProps> = ({
           onClose={() => setShareOpen(false)}
           payload={{
             kind: 'compatibility',
-            title: `${bride.fullName.split(' ')[0]} & ${groom.fullName.split(' ')[0]}`,
+            title: `${(matchMode === 'rasi' ? brideRasiStar.fullName : bride.fullName).split(' ')[0]} & ${(matchMode === 'rasi' ? groomRasiStar.fullName : groom.fullName).split(' ')[0]}`,
             subtitle: `${RASIS[report.bride.rasiIndex].en} × ${RASIS[report.groom.rasiIndex].en}`,
             symbol: '♥',
             badge: 'Marriage Compatibility Snapshot',

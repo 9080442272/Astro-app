@@ -1,11 +1,90 @@
 import { NAKSHATRAS, PLANETS, RASIS } from '@/data/vedicConstants';
 import type {
   BirthChart,
+  ChevvaiDoshamResult,
   CompatibilityReport,
   GunaMilanItem,
   PlanetId,
   PoruthamItem,
 } from '@/types/astrology';
+
+export interface RasiStarInput {
+  fullName: string;
+  rasiIndex: number;
+  nakshatraIndex: number;
+  pada: number;
+  hasDosham: boolean;
+}
+
+function buildMinimalChart(input: RasiStarInput): BirthChart {
+  const dosham: ChevvaiDoshamResult = {
+    hasDoshamFromLagna: input.hasDosham,
+    hasDoshamFromMoon: input.hasDosham,
+    hasDoshamFromVenus: false,
+    isPresent: input.hasDosham,
+    isCancelled: false,
+    severity: input.hasDosham ? 'moderate' : 'none',
+    marsHouseFromLagna: input.hasDosham ? 7 : 3,
+    marsHouseFromMoon: input.hasDosham ? 7 : 3,
+    marsHouseFromVenus: 3,
+    cancellationReasons: [],
+  };
+  const now = new Date();
+  const placeholderDasha = {
+    lord: 'Jupiter' as PlanetId,
+    level: 'maha' as const,
+    start: now,
+    end: now,
+    durationYears: 0,
+    isCurrent: true,
+  };
+  return {
+    details: {
+      fullName: input.fullName.trim() || 'Partner',
+      date: '',
+      time: '',
+      city: 'Rasi & Star Entry',
+      country: '',
+      latitude: 0,
+      longitude: 0,
+      timezone: 'Asia/Kolkata',
+    },
+    utcDate: now,
+    ayanamsa: 24.23,
+    ascendantLongitude: 0,
+    lagnaIndex: input.rasiIndex,
+    lagnaDegree: 0,
+    lagnaNakshatraIndex: input.nakshatraIndex,
+    lagnaPada: input.pada,
+    lagnaNavamsaIndex: input.rasiIndex,
+    rasiIndex: input.rasiIndex,
+    nakshatraIndex: input.nakshatraIndex,
+    nakshatraPada: input.pada,
+    sunSignIndex: 0,
+    planets: [],
+    houses: [],
+    dashas: [],
+    currentMahadasha: placeholderDasha,
+    currentAntardasha: placeholderDasha,
+    currentPratyantardasha: placeholderDasha,
+    dosham,
+    calculatedAt: now.toISOString(),
+  };
+}
+
+/**
+ * Direct marriage compatibility calculation from Rasi (Moon sign), Nakshatra (Birth Star),
+ * Pada, and optional Chevvai/Manglik Dosham flag — ideal when exact birth time isn't available.
+ */
+export function calculateCompatibilityFromRasiStar(
+  brideInput: RasiStarInput,
+  groomInput: RasiStarInput
+): CompatibilityReport {
+  return calculateMarriageCompatibility(
+    buildMinimalChart(brideInput),
+    buildMinimalChart(groomInput)
+  );
+}
 
 // Classic Yoni animal hostility pairs (simplified authentic Vedic pairs)
 const YONI_ENEMIES: Array<[string, string]> = [

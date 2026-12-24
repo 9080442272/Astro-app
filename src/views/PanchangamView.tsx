@@ -106,6 +106,8 @@ export const PanchangamView: React.FC<PanchangamViewProps> = ({
             value={loc.city}
             country={loc.country}
             timezone={loc.tz}
+            latitude={loc.lat}
+            longitude={loc.lon}
             language={language}
             onSelect={handleSelectCity}
           />
