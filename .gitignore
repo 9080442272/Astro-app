@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+*.local
+
+# Environment variables (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+
+# Editor & OS files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.log
+
+# TypeScript build cache
+*.tsbuildinfo
